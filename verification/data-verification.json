@@ -8,6 +8,7 @@
       "status": "PASS",
       "source_sides": 125,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "620ae523febb9046d916d0b83c77c83dcce85114fed2f136bd715985425fca7e"
     },
     {
@@ -15,6 +16,7 @@
       "status": "PASS",
       "source_sides": 312,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "baed6483e5d1f11c8a940a74ce1f657397c8da978aa45edd7a3d25e6cb44bd85"
     },
     {
@@ -22,6 +24,7 @@
       "status": "PASS",
       "source_sides": 207,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "997debf7ccb19901b26cd8a9a62ee9705cb038da93669878fbf37f63fb0637b7"
     },
     {
@@ -29,18 +32,20 @@
       "status": "PASS",
       "source_sides": 240,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "aa24365aca955174ebdca8a0dd1e9a04dea33c8d4b7adef50d44da20fef449fe"
     },
     {
       "id": "Shekalim",
       "status": "EXCLUDED",
-      "reason": "The exact William Davidson Hebrew export is marked license unknown; not included without verified redistribution permission."
+      "reason": "Exact Sefaria Hebrew export has license unknown. Daf Yomi displays the commentary but its adjacent generic CC BY-NC label identifies Talmud Bavli; the exact Yerushalmi edition rights are not independently established. Await explicit authorization."
     },
     {
       "id": "Yoma",
       "status": "PASS",
       "source_sides": 173,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "598f279a9da0b4626201fbe45308e55ea88fa57d851c353bae8227a09fc73b92"
     },
     {
@@ -48,6 +53,7 @@
       "status": "PASS",
       "source_sides": 110,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "eabf830c9e9785b4600782433aeffc34e06ba9ad3252d90eb64852187aff9a4a"
     },
     {
@@ -55,6 +61,7 @@
       "status": "PASS",
       "source_sides": 78,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "6bbb924e0f04cb53c716de6d26026f64db178749f69436c7ea1485a5808eb906"
     },
     {
@@ -62,6 +69,7 @@
       "status": "PASS",
       "source_sides": 67,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "ddabc45a63780d0f9f4b62a231eed58070b7c44c17fd0df9c913b65a9290bf15"
     },
     {
@@ -69,6 +77,7 @@
       "status": "PASS",
       "source_sides": 59,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "68f8a2e7331db60a839a86a83dca386719cedf36e2a61adb8043c62c5cc27318"
     },
     {
@@ -76,6 +85,7 @@
       "status": "PASS",
       "source_sides": 61,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "2fc355eb935d0523e6acf50fd7701e50481903a15ffd0bfe72d3c57a7d3240c8"
     },
     {
@@ -83,6 +93,7 @@
       "status": "PASS",
       "source_sides": 55,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "fd807c0cf9029d066eba343ad83b794be1514d80320c725bee5ce3b091d17734"
     },
     {
@@ -90,6 +101,7 @@
       "status": "PASS",
       "source_sides": 51,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "e67f9a77b658530ff48d75b0ab1eadad647187d7db04e1c69583139c065f4d95"
     },
     {
@@ -97,6 +109,7 @@
       "status": "PASS",
       "source_sides": 242,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "6105b9c91234f317f3248dfeb4f56ece79a2a54f95293e2dffae74c5b59f697a"
     },
     {
@@ -104,6 +117,7 @@
       "status": "PASS",
       "source_sides": 222,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "07bec712eabc201f5de1fee590b1a83a4403b0cd5ebcbc471aec050f4fbb7b53"
     },
     {
@@ -111,6 +125,7 @@
       "status": "PASS",
       "source_sides": 180,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "0b4ea34a7ff8dc0b72dedf746aa92df8833191b5e0350a7376031cd624574d39"
     },
     {
@@ -120,6 +135,9 @@
       "missing_indices": [
         65
       ],
+      "expected_blank_indices": [
+        65
+      ],
       "sha256": "f0cbc048f9a10eaced0583aa420ec808bf3da09bbc6971be298843d26d65c7a3"
     },
     {
@@ -127,6 +145,7 @@
       "status": "PASS",
       "source_sides": 96,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "1302a941512ce502848e6060db4a11d07785cf2840fea70d9ed36953aab58502"
     },
     {
@@ -134,6 +153,7 @@
       "status": "PASS",
       "source_sides": 178,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "52c76d04cbc7b9ebc51bcbc3afea90856d4c20fe445081cf474381b4fa45da1e"
     },
     {
@@ -141,6 +161,7 @@
       "status": "PASS",
       "source_sides": 162,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "29755c0290e6184371aef028ce15131c173930d0fb76130e0b258fef055bc1ca"
     },
     {
@@ -148,6 +169,7 @@
       "status": "PASS",
       "source_sides": 236,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "021419df24a33ddb43ced9712c127636a6129154735e4d6dbbe72c35401eac60"
     },
     {
@@ -155,6 +177,7 @@
       "status": "PASS",
       "source_sides": 235,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "e78aacd4c9382b09a52d51f55c135e4d9fe26943e81990eb356edad43b98a2d2"
     },
     {
@@ -162,6 +185,7 @@
       "status": "PASS",
       "source_sides": 350,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "ce6b447033f9dfc1cb2e696cc898881ed96a8039d018cc00bede96c297a23c36"
     },
     {
@@ -169,6 +193,7 @@
       "status": "PASS",
       "source_sides": 224,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "23ab941c1d261f5af10e1691aac7d5cc4df91dca4c4a56aae83ad47a0cbe46b6"
     },
     {
@@ -176,6 +201,7 @@
       "status": "PASS",
       "source_sides": 46,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "a570a731e3e4b718cca997fdc49d072de2caf94e86effa95030d451358d0453e"
     },
     {
@@ -183,6 +209,7 @@
       "status": "PASS",
       "source_sides": 96,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "d9c2ee6071c5b6f5080eaedf04b0dd5c6fe8a83b0bfa56f309fdc40f0fbab1e1"
     },
     {
@@ -190,6 +217,7 @@
       "status": "PASS",
       "source_sides": 150,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "91ee27334f12f11477038720195f8d4b08a52b52fa193e6cdaec9a309b273928"
     },
     {
@@ -197,6 +225,7 @@
       "status": "PASS",
       "source_sides": 25,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "3969388b4cc2a0426b11f669ebeffcae165b01d148aced750bee921300b24b6c"
     },
     {
@@ -204,6 +233,7 @@
       "status": "PASS",
       "source_sides": 238,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "e9d5d505f8caf4061c3e8b3ba83b36deda447ff4abd34bf9e8da80b5bca00d5f"
     },
     {
@@ -211,6 +241,7 @@
       "status": "PASS",
       "source_sides": 217,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "f2d0cb513765491aca2aaa8023acb6283e134e01daf66c53db633c45d19c480c"
     },
     {
@@ -218,6 +249,7 @@
       "status": "PASS",
       "source_sides": 281,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "bfcb01543d18f547ad7a7323a98575a16a5d67ed2757aaa3d67c098b4710e737"
     },
     {
@@ -225,6 +257,7 @@
       "status": "PASS",
       "source_sides": 119,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "1f1ee15b83e765b03ce7aaaa42ae60a088baa5c8ebd613c3b5200492717cf0e6"
     },
     {
@@ -232,6 +265,7 @@
       "status": "PASS",
       "source_sides": 65,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "9c317175f298aef46c64ff6634bf455c0729252c5a413e1933e3646bea270de0"
     },
     {
@@ -239,6 +273,7 @@
       "status": "PASS",
       "source_sides": 65,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "93ece8ef8738cf43e60bc8afc997cea60cfac87c562995c8f5656abc3ede53ff"
     },
     {
@@ -246,6 +281,7 @@
       "status": "PASS",
       "source_sides": 54,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "2afe09b8590466e2e045b77f458d90b0b3b577e1332314f2234baa59ba6ea5e0"
     },
     {
@@ -253,30 +289,33 @@
       "status": "PASS",
       "source_sides": 41,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "b32ef538ce3944ce5fba243deb21c338fbf44dae12f90264a0a435ef36ad75f7"
     },
     {
       "id": "Kinnim",
       "status": "EXCLUDED",
-      "reason": "No matching William Davidson Hebrew Steinsaltz commentary export was found in the inspected Bavli collection; no substitute included."
+      "reason": "No matching Sefaria commentary export found. Daf Yomi examined Kinnim pages report no Steinsaltz text (mixed Meilah/Kinnim 22a is not a complete Kinnim commentary)."
     },
     {
       "id": "Tamid",
       "status": "PASS",
       "source_sides": 17,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "91e2eefd9e163f75223bdacbe1f6df97c7bab3415e810f4ad96106bb821b6789"
     },
     {
       "id": "Middot",
       "status": "EXCLUDED",
-      "reason": "No matching William Davidson Hebrew Steinsaltz commentary export was found in the inspected Bavli collection; no substitute included."
+      "reason": "No matching Sefaria commentary export found. Daf Yomi examined Middot pages report no Steinsaltz text."
     },
     {
       "id": "Niddah",
       "status": "PASS",
       "source_sides": 143,
       "missing_indices": [],
+      "expected_blank_indices": [],
       "sha256": "ffc430d102843a3e29bff6273430036a2300ff83aa4f07d7bc99d3cf676c3911"
     }
   ]

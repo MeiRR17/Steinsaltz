@@ -26,6 +26,13 @@ class SnapshotTests(unittest.TestCase):
   self.assertEqual(daf(49),'כה ע״ב')
   self.assertEqual(gem(15),'טו')
   self.assertEqual(gem(16),'טז')
+ def test_canonical_hebrew(self):
+  self.assertEqual(normalized('וּכּ'),normalized('וּכּ'))
+  self.assertNotEqual(normalized('וּ'),normalized('ו'))
+ def test_expected_blank(self):
+  r=next(r for r in catalog() if r['id']=='Nazir')
+  self.assertEqual(r['expected_blank_indices'],[65])
+  self.assertEqual(r['missing_indices'],[65])
  def test_normalization(self):
   self.assertEqual(normalized('א[ב] (ג)\u200d'), normalized('ג) [ב[ א)'))
 if __name__=='__main__':unittest.main()

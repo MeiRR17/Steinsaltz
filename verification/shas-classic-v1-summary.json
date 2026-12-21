@@ -1,0 +1,35 @@
+{
+  "style": "classic",
+  "tractates": 37,
+  "source_sides": 5349,
+  "pdf_pages": 9561,
+  "pdf_bytes": 66305015,
+  "expected_blank_sides": [
+    {
+      "Nazir": [
+        "לג ע״ב"
+      ]
+    }
+  ],
+  "unexplained_missing_sides": 0,
+  "excluded": [
+    {
+      "id": "Shekalim",
+      "reason": "Exact Sefaria Hebrew export has license unknown. Daf Yomi displays the commentary but its adjacent generic CC BY-NC label identifies Talmud Bavli; the exact Yerushalmi edition rights are not independently established. Await explicit authorization."
+    },
+    {
+      "id": "Kinnim",
+      "reason": "No matching Sefaria commentary export found. Daf Yomi examined Kinnim pages report no Steinsaltz text (mixed Meilah/Kinnim 22a is not a complete Kinnim commentary)."
+    },
+    {
+      "id": "Middot",
+      "reason": "No matching Sefaria commentary export found. Daf Yomi examined Middot pages report no Steinsaltz text."
+    }
+  ],
+  "archive": {
+    "file": "Steinsaltz-Shas-classic-v1.zip",
+    "bytes": 61136649,
+    "sha256": "ffc7af747b8f0bb54ddc2ef169a4e2f68ae904b12ab022d9bd94280079570145",
+    "verified_members": 37
+  }
+}

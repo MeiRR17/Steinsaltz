@@ -22,7 +22,9 @@ def gem(n):
  return h
 def daf(i):return gem(i//2+1)+' ע״'+('א' if i%2==0 else 'ב')
 def normalized(text):
+ # Canonical decomposition equates Hebrew presentation forms with letters + niqqud.
  # PDF extraction may mirror bracket direction or omit invisible format marks.
+ text=unicodedata.normalize('NFD',text)
  return collections.Counter('[' if c in '[]' else '(' if c in '()' else c for c in text if not c.isspace() and unicodedata.category(c)!='Cf')
 def raw(text):return html.unescape(re.sub(r'<[^>]+>','',text))
 def render(record, style_id, dest, limit=None):
@@ -49,15 +51,18 @@ def render(record, style_id, dest, limit=None):
   preview='דוגמת עימוד · ' if limit is not None else ''
   cover_css='p{font-size:13pt;line-height:1.45;margin:0 0 12pt}.eyebrow{font-size:15pt;color:#38516b;font-weight:bold}.main{font-size:43pt;font-weight:bold;line-height:1.1;color:#142a3b;margin-bottom:10pt}.sub{font-size:23pt;font-weight:bold;color:#142a3b;margin-bottom:22pt}.detail{font-size:15pt;color:#344860}.note{font-size:12pt;color:#444;margin-bottom:9pt}'
   box(device,f'<p class="eyebrow">תלמוד בבלי · {preview}{st["label"]}</p><p class="main">מסכת {name}</p><p class="sub">ביאור הרב עדין אבן ישראל שטיינזלץ</p><p class="detail">{range_label}</p><p class="detail">{sum(i not in record["missing_indices"] for i in indices)} עמודי מקור זמינים</p>',fitz.Rect(58,148,537,433),cover_css)
-  missing=[daf(i) for i in indices if i in record['missing_indices']]
+  expected_blank_set=set(record.get('expected_blank_indices',[]))
+  expected_blank=[daf(i) for i in indices if i in expected_blank_set]
+  missing=[daf(i) for i in indices if i in record['missing_indices'] and i not in expected_blank_set]
   note='<p class="note"><b>הערת שלמות:</b> '+', '.join(missing)+' חסר במקור; מסומן במפורש.</p>' if missing else ''
+  if expected_blank:note+='<p class="note"><b>עמוד ללא גמרא:</b> '+', '.join(expected_blank)+' מכיל תוספות בדף המודפס ולא גמרא; אין ביאור גמרא להצגה.</p>'
   box(device,'<p class="note"><b>מקור:</b> ספריא, מהדורת ויליאם דיוידסון בעברית מתוך מהדורת מתנאל בהוצאת קורן ירושלים.</p><p class="note"><b>רישיון:</b> CC BY-NC. שימוש לא מסחרי בלבד. הטקסט נשמר, ועימודו הותאם ל־PDF. לשון הגמרא מודגשת לפי המקור.</p>'+note+'<p class="note">ניווט מהיר באמצעות סימניות הקובץ.</p>',fitz.Rect(58,473,537,720),cover_css)
   box(device,'<p>ספריא · מקור הטקסט והרישיון</p>',fitz.Rect(58,728,537,780),'p{font-size:12pt;color:#38516b;}')
   w.end_page();pn=1;pages={};toc=[[1,'שער',1]]
   for i in indices:
    start=pn+1;sections=t[i];missing_side=i in record['missing_indices']
    if missing_side:
-    markup='<p>עמוד זה חסר בקובץ המקור. לא נוסף טקסט חלופי.</p>'
+    markup=('<p>בעמוד זה אין גמרא בדף המודפס (העמוד מוקדש לתוספות). אין ביאור גמרא להצגה.</p>' if i in expected_blank_set else '<p>עמוד זה חסר בקובץ המקור. לא נוסף טקסט חלופי.</p>')
    else:markup=''.join('<p>'+s+'</p>' for s in sections if s.strip())
    s=story(markup);more=1;part=0
    while more:
@@ -78,7 +83,7 @@ def render(record, style_id, dest, limit=None):
    if i in record['missing_indices']:continue
    expected=normalized(' '.join(raw(x) for x in t[i]))
    actual=normalized(''.join(doc[p].get_text(clip=clip) for p in range(start-1,end)))
-   if actual!=expected:raise RuntimeError(f'{record["id"]} {daf(i)}: visible character coverage mismatch; publication blocked')
+   if actual!=expected:raise RuntimeError(f'{record["id"]} {daf(i)}: visible character coverage mismatch; missing={sum((expected-actual).values())}; extra={sum((actual-expected).values())}; publication blocked')
   for k,p in enumerate(doc):
    if k==0:
     p.draw_rect(fitz.Rect(0,0,W,12),color=None,fill=st['accent']);p.draw_line((58,445),(537,445),color=(.7,.75,.8),width=.7)
@@ -97,7 +102,7 @@ def render(record, style_id, dest, limit=None):
    actual=normalized(''.join(check[p].get_text(clip=clip) for p in range(start-1,end)))
    if actual!=normalized(' '.join(raw(x) for x in t[i])):raise RuntimeError('post-save validation failed: '+daf(i))
   check.close();os.replace(final,dest)
- return {'id':record['id'],'style':style_id,'preview':limit is not None,'source_sides':len(indices)-len(missing),'missing_sides':missing,'pdf_pages':pn,'first':daf(indices[0]),'last':daf(indices[-1]),'path':str(dest),'file_bytes':dest.stat().st_size,'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'visible_character_coverage':'PASS','bookmark_coverage':'PASS'}
+ return {'id':record['id'],'style':style_id,'preview':limit is not None,'source_sides':len(indices)-len(missing)-len(expected_blank),'missing_sides':missing,'expected_blank_sides':expected_blank,'pdf_pages':pn,'first':daf(indices[0]),'last':daf(indices[-1]),'path':str(dest),'file_bytes':dest.stat().st_size,'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'visible_character_coverage':'PASS','bookmark_coverage':'PASS'}
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('--book',required=True,help='catalog ID (e.g. Shabbat) or all')

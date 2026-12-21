@@ -96,7 +96,7 @@
       "hebrew": "שקלים",
       "seder": "Seder Moed",
       "status": "excluded",
-      "reason": "The exact William Davidson Hebrew export is marked license unknown; not included without verified redistribution permission."
+      "reason": "Exact Sefaria Hebrew export has license unknown. Daf Yomi displays the commentary but its adjacent generic CC BY-NC label identifies Talmud Bavli; the exact Yerushalmi edition rights are not independently established. Await explicit authorization."
     },
     {
       "order": 6,
@@ -350,7 +350,15 @@
       "missing_indices": [
         65
       ],
-      "segments": 1297
+      "segments": 1297,
+      "expected_blank_indices": [
+        65
+      ],
+      "expected_blank_note": "Nazir 33b contains Tosafot, not Gemara; the source array is intentionally empty at this index.",
+      "expected_blank_evidence": [
+        "https://www.myjewishlearning.com/article/nazir-33/",
+        "https://www.come-and-hear.com/nazir/nazir_33.html"
+      ]
     },
     {
       "order": 18,
@@ -757,7 +765,7 @@
       "hebrew": "קינים",
       "seder": "Seder Kodashim",
       "status": "excluded",
-      "reason": "No matching William Davidson Hebrew Steinsaltz commentary export was found in the inspected Bavli collection; no substitute included."
+      "reason": "No matching Sefaria commentary export found. Daf Yomi examined Kinnim pages report no Steinsaltz text (mixed Meilah/Kinnim 22a is not a complete Kinnim commentary)."
     },
     {
       "order": 38,
@@ -786,7 +794,7 @@
       "hebrew": "מידות",
       "seder": "Seder Kodashim",
       "status": "excluded",
-      "reason": "No matching William Davidson Hebrew Steinsaltz commentary export was found in the inspected Bavli collection; no substitute included."
+      "reason": "No matching Sefaria commentary export found. Daf Yomi examined Middot pages report no Steinsaltz text."
     },
     {
       "order": 40,
