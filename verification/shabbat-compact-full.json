@@ -1,0 +1,17 @@
+[
+  {
+    "id": "Shabbat",
+    "style": "compact",
+    "preview": false,
+    "source_sides": 312,
+    "missing_sides": [],
+    "pdf_pages": 484,
+    "first": "ב ע״א",
+    "last": "קנז ע״ב",
+    "path": "build/Seder Moed/Shabbat/Shabbat-compact-full.pdf",
+    "file_bytes": 3978396,
+    "sha256": "2475ad99313b39607ffeeb13880ead3a02c07fc411405b7ab209f97752e2a65a",
+    "visible_character_coverage": "PASS",
+    "bookmark_coverage": "PASS"
+  }
+]

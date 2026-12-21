@@ -1,0 +1,17 @@
+[
+  {
+    "id": "Shabbat",
+    "style": "reader",
+    "preview": false,
+    "source_sides": 312,
+    "missing_sides": [],
+    "pdf_pages": 785,
+    "first": "ב ע״א",
+    "last": "קנז ע״ב",
+    "path": "build/Seder Moed/Shabbat/Shabbat-reader-full.pdf",
+    "file_bytes": 4124619,
+    "sha256": "7f5b716053f5906343d6ebe143141bec008ad47c214f6818a087683faf755a57",
+    "visible_character_coverage": "PASS",
+    "bookmark_coverage": "PASS"
+  }
+]

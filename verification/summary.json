@@ -1,0 +1,35 @@
+{
+  "host_platform": "Darwin",
+  "host_architecture": "arm64",
+  "verified_source_files": 37,
+  "source_sides": 5349,
+  "unit_tests_passed": 5,
+  "all_book_first_side_builds": 37,
+  "offline_network_audit_builds": 37,
+  "full_shabbat": [
+    {
+      "style": "classic",
+      "source_sides": 312,
+      "pdf_pages": 568,
+      "sha256": "1377999bc435224058fd678a83ab551e19f05e2444142523706e1983a6548447",
+      "visible_character_coverage": "PASS",
+      "bookmark_coverage": "PASS"
+    },
+    {
+      "style": "reader",
+      "source_sides": 312,
+      "pdf_pages": 785,
+      "sha256": "7f5b716053f5906343d6ebe143141bec008ad47c214f6818a087683faf755a57",
+      "visible_character_coverage": "PASS",
+      "bookmark_coverage": "PASS"
+    },
+    {
+      "style": "compact",
+      "source_sides": 312,
+      "pdf_pages": 484,
+      "sha256": "2475ad99313b39607ffeeb13880ead3a02c07fc411405b7ab209f97752e2a65a",
+      "visible_character_coverage": "PASS",
+      "bookmark_coverage": "PASS"
+    }
+  ]
+}

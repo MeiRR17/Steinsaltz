@@ -1,0 +1,17 @@
+[
+  {
+    "id": "Shabbat",
+    "style": "classic",
+    "preview": false,
+    "source_sides": 312,
+    "missing_sides": [],
+    "pdf_pages": 568,
+    "first": "ב ע״א",
+    "last": "קנז ע״ב",
+    "path": "build/Seder Moed/Shabbat/Shabbat-classic-full.pdf",
+    "file_bytes": 3986933,
+    "sha256": "1377999bc435224058fd678a83ab551e19f05e2444142523706e1983a6548447",
+    "visible_character_coverage": "PASS",
+    "bookmark_coverage": "PASS"
+  }
+]
