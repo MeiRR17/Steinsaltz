@@ -1,0 +1,51 @@
+[
+  {
+    "file": "Seder-Zeraim-classic.pdf",
+    "pages": 296,
+    "tractates": 1,
+    "bookmarks": 189,
+    "sha256": "ac567c3ec8c76714c674b01d2d673189233c866f2f1948ad4d86f9d1ff3e9975"
+  },
+  {
+    "file": "Seder-Moed-classic.pdf",
+    "pages": 2525,
+    "tractates": 11,
+    "bookmarks": 2134,
+    "sha256": "05a935fe329ecf2c2fcf965e70cc4eaae71d1709815577fc8ada08ebcb6be5fb"
+  },
+  {
+    "file": "Seder-Nashim-classic.pdf",
+    "pages": 2011,
+    "tractates": 7,
+    "bookmarks": 1822,
+    "sha256": "7e08f3e9ce653cff5c73b424edd1be5e61757025d313cd1ffc61a65d09c544c6"
+  },
+  {
+    "file": "Seder-Nezikin-classic.pdf",
+    "pages": 2330,
+    "tractates": 8,
+    "bookmarks": 2052,
+    "sha256": "189fb64ff80dd25cceae145f72d7d439fb1c9ed67433b3878fd25d55d49cd33c"
+  },
+  {
+    "file": "Seder-Kodashim-classic.pdf",
+    "pages": 2085,
+    "tractates": 9,
+    "bookmarks": 1658,
+    "sha256": "a9b67c92ee523c83221bd0887e78e538bc60e8f5ffc6e296af810ee3486a4cc5"
+  },
+  {
+    "file": "Seder-Tahorot-classic.pdf",
+    "pages": 314,
+    "tractates": 1,
+    "bookmarks": 216,
+    "sha256": "22762a6fe6903cb9e80e109db8e9b872b0e823ffc8e0ee6e0d6e1270311a3145"
+  },
+  {
+    "file": "All-available-classic.pdf",
+    "pages": 9561,
+    "tractates": 37,
+    "bookmarks": 8071,
+    "sha256": "4780f4d42b8591996cd08ecc9334320bd079d40198b3b7ca8b9d2060d8ee625e"
+  }
+]

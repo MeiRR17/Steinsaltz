@@ -106,3 +106,13 @@ python3 -m venv .venv
 ## זכויות ושימוש
 
 הביאור: הרב עדין אבן ישראל שטיינזלץ, מהדורת ויליאם דיוידסון בעברית מתוך מהדורת מתנאל, קורן ירושלים; דיגיטציה: ספריא. הקבצים שהוכנסו מסומנים במקור **CC BY-NC**. ההפצה במאגר וה־PDF מיועדים לשימוש לא מסחרי בכפוף לייחוס ולתנאי הרישיון. אין לייחס רישיון כזה לספרים או למהדורות אחרות שלא נבדקו. לפרטים ראו [RIGHTS.md](RIGHTS.md). הגופנים תחת SIL OFL 1.1; רישיון הגופנים נמצא בתיקיית fonts.
+
+## Offline combined volumes
+
+Build six seder volumes and one combined partial collection from the verified classic report:
+
+```sh
+.venv/bin/python scripts/merge_volumes.py --report build/shas-v1/report.json --output build/volumes-v2
+```
+
+The collection excludes Shekalim, Kinnim and Middot. See verification/volumes-v2.json.
