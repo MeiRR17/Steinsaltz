@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'scripts/*yerushalmi*'
+      - 'scripts/*passage_coordinates*'
       - '.github/workflows/yerushalmi-schema.yml'
 permissions:
   contents: read
@@ -19,3 +20,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/test_yerushalmi_schema.py
+
+      - run: python scripts/test_passage_coordinates.py
