@@ -53,16 +53,25 @@ def build(destination):
         destination.unlink(missing_ok=True)
         raise
 
-def search(index, query, limit=20):
+def search(index, query, limit=20, *, book=None, phrase=False):
     if not 1 <= limit <= 1000:
         raise ValueError("limit must be between 1 and 1000")
     tokens = re.findall(r"[^\W_]+", normalize(query), re.UNICODE)
     if not tokens:
         return []
-    expression = " AND ".join('"' + token + '"' for token in tokens)
+    expression = '"' + " ".join(tokens) + '"' if phrase else " AND ".join('"' + token + '"' for token in tokens)
     with sqlite3.connect(Path(index).resolve().as_uri() + "?mode=ro", uri=True) as db:
         db.row_factory = sqlite3.Row
-        return [dict(row) for row in db.execute("SELECT book, daf, line, body FROM passages WHERE passages MATCH ? ORDER BY rank, rowid LIMIT ?", (expression, limit))]
+        expected = hashlib.sha256((ROOT / "manifest.json").read_bytes()).hexdigest()
+        actual = db.execute("SELECT manifest_sha256 FROM metadata").fetchone()
+        if actual is None or actual[0] != expected:
+            raise ValueError("Index is stale; build a new index")
+        sql = "SELECT book, daf, line, body FROM passages WHERE passages MATCH ?"
+        params = [expression]
+        if book is not None:
+            sql += " AND book = ?"
+            params.append(book)
+        return [dict(row) for row in db.execute(sql + " ORDER BY rank, rowid LIMIT ?", (*params, limit))]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -73,8 +82,10 @@ def main():
     s.add_argument("index", type=Path)
     s.add_argument("query")
     s.add_argument("--limit", type=int, default=20)
+    s.add_argument("--book")
+    s.add_argument("--phrase", action="store_true")
     args = parser.parse_args()
-    result = {"indexed_segments": build(args.index)} if args.command == "build" else search(args.index, args.query, args.limit)
+    result = {"indexed_segments": build(args.index)} if args.command == "build" else search(args.index, args.query, args.limit, book=args.book, phrase=args.phrase)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
