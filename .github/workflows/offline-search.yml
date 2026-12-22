@@ -1,0 +1,36 @@
+name: Offline search qualification
+on:
+  push:
+    branches: [feature/offline-search, main]
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'manifest.json'
+      - 'data/**'
+      - '.github/workflows/offline-search.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_offline_search.py
+      - run: python scripts/verify_data.py
+      - run: python scripts/offline_search.py build build/ci-search.db
+      - run: |
+          python - <<'PY'
+          import json, sqlite3
+          from pathlib import Path
+          catalog = json.loads(Path('manifest.json').read_text())['catalog']
+          expected = {r['id'] for r in catalog if r['status'] == 'available'}
+          with sqlite3.connect('build/ci-search.db') as db:
+              actual = {r[0] for r in db.execute('SELECT DISTINCT book FROM passages')}
+              assert actual == expected, (actual, expected)
+              assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+          PY
+      - run: python scripts/offline_search.py search build/ci-search.db תורה
