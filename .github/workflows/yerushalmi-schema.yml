@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/*yerushalmi*'
       - 'scripts/*passage_coordinates*'
+      - 'scripts/*offline_search*'
       - '.github/workflows/yerushalmi-schema.yml'
 permissions:
   contents: read
@@ -22,3 +23,5 @@ jobs:
       - run: python scripts/test_yerushalmi_schema.py
 
       - run: python scripts/test_passage_coordinates.py
+
+      - run: python scripts/test_offline_search.py
