@@ -1,7 +1,7 @@
 name: Offline search qualification
 on:
   push:
-    branches: [feature/offline-search, main]
+    branches: [feature/offline-search, feature/yerushalmi-schema, main]
   pull_request:
     paths:
       - 'scripts/**'
@@ -27,10 +27,13 @@ jobs:
           import json, sqlite3
           from pathlib import Path
           catalog = json.loads(Path('manifest.json').read_text())['catalog']
-          expected = {r['id'] for r in catalog if r['status'] == 'available'}
+          expected = {r['id']: r['segments'] for r in catalog if r['status'] == 'available'}
           with sqlite3.connect('build/ci-search.db') as db:
-              actual = {r[0] for r in db.execute('SELECT DISTINCT book FROM passages')}
+              actual = dict(db.execute('SELECT book, COUNT(*) FROM passages GROUP BY book'))
               assert actual == expected, (actual, expected)
+              columns = {r[1] for r in db.execute('PRAGMA table_info(passages)')}
+              if {'chapter', 'halakhah'}.issubset(columns):
+                  assert db.execute('SELECT COUNT(*) FROM passages WHERE chapter IS NOT NULL OR halakhah IS NOT NULL OR daf IS NULL').fetchone()[0] == 0
               assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
           PY
       - run: python scripts/offline_search.py search build/ci-search.db תורה

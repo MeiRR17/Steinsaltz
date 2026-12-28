@@ -1,0 +1,27 @@
+name: Yerushalmi schema
+on:
+  push:
+    branches: [feature/yerushalmi-schema]
+  pull_request:
+    paths:
+      - 'scripts/*yerushalmi*'
+      - 'scripts/*passage_coordinates*'
+      - 'scripts/*offline_search*'
+      - '.github/workflows/yerushalmi-schema.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_yerushalmi_schema.py
+
+      - run: python scripts/test_passage_coordinates.py
+
+      - run: python scripts/test_offline_search.py

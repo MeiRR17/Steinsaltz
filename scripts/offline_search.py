@@ -9,6 +9,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from verify_data import catalog, read_record, ROOT
+from passage_coordinates import bavli_rows, yerushalmi_rows
+
+def insert_passages(db, rows):
+    count = 0
+    for row in rows:
+        db.execute('INSERT INTO passages (book, daf, line, body, normalized, chapter, halakhah) VALUES (?, ?, ?, ?, ?, ?, ?)', (row['book'], row.get('daf'), row['line'], row['body'], normalize(row['body']), row.get('chapter'), row.get('halakhah')))
+        count += 1
+    return count
 
 class PlainText(HTMLParser):
     def __init__(self):
@@ -34,20 +42,16 @@ def build(destination):
         pass
     try:
         with sqlite3.connect(destination) as db:
-            db.execute("CREATE VIRTUAL TABLE passages USING fts5(book UNINDEXED, daf UNINDEXED, line UNINDEXED, body UNINDEXED, normalized)")
+            db.execute("CREATE VIRTUAL TABLE passages USING fts5(book UNINDEXED, daf UNINDEXED, line UNINDEXED, body UNINDEXED, normalized, chapter UNINDEXED, halakhah UNINDEXED)")
             db.execute("CREATE TABLE metadata (manifest_sha256 TEXT NOT NULL)")
             db.execute("INSERT INTO metadata VALUES (?)", (hashlib.sha256((ROOT / "manifest.json").read_bytes()).hexdigest(),))
             count = 0
             for record in catalog():
                 if record["status"] != "available":
                     continue
-                for i, side in enumerate(read_record(record)["text"]):
-                    for line, body in enumerate(side, 1):
-                        if not body.strip():
-                            continue
-                        daf = str(i // 2 + 1) + ("a" if i % 2 == 0 else "b")
-                        db.execute("INSERT INTO passages VALUES (?, ?, ?, ?, ?)", (record["id"], daf, line, body, normalize(body)))
-                        count += 1
+                document = read_record(record)
+                # Existing verifier admits only approved Bavli sources.
+                count += insert_passages(db, bavli_rows(record['id'], document['text']))
         return count
     except BaseException:
         destination.unlink(missing_ok=True)
@@ -66,12 +70,24 @@ def search(index, query, limit=20, *, book=None, phrase=False):
         actual = db.execute("SELECT manifest_sha256 FROM metadata").fetchone()
         if actual is None or actual[0] != expected:
             raise ValueError("Index is stale; build a new index")
-        sql = "SELECT book, daf, line, body FROM passages WHERE passages MATCH ?"
+        columns = {row[1] for row in db.execute("PRAGMA table_info(passages)")}
+        extended = {"chapter", "halakhah"}.issubset(columns)
+        fields = "book, daf, line, body" + (", chapter, halakhah" if extended else "")
+        sql = "SELECT " + fields + " FROM passages WHERE passages MATCH ?"
         params = [expression]
         if book is not None:
             sql += " AND book = ?"
             params.append(book)
-        return [dict(row) for row in db.execute(sql + " ORDER BY rank, rowid LIMIT ?", (*params, limit))]
+        results = []
+        for row in db.execute(sql + " ORDER BY rank, rowid LIMIT ?", (*params, limit)):
+            result = dict(row)
+            if extended:
+                if result["chapter"] is None:
+                    del result["chapter"], result["halakhah"]
+                else:
+                    del result["daf"]
+            results.append(result)
+        return results
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
